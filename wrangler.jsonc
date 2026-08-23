@@ -71,5 +71,26 @@
   // └─ Full context + every other env var: docs/production-infra/runbooks/env-and-secrets.md
   "hyperdrive": [
     { "binding": "HYPERDRIVE", "id": "0b7bb3a1f42f4185aa65128c62b31acd" }
-  ]
+  ],
+  // Plain vars (step 4) — NOT secrets. Safe to commit:
+  //   * NEXT_PUBLIC_* are compiled into the browser bundle by design.
+  //   * The Supabase anon key is a role=anon JWT; it grants nothing on its
+  //     own because every table is behind RLS. The privileged counterpart
+  //     (SUPABASE_SERVICE_ROLE_KEY) is a Worker secret, never a var here.
+  //   * KV_REST_API_URL is an endpoint; its bearer token is a secret.
+  //
+  // Unlike secrets (already live via `wrangler secret put`), these are
+  // applied to the Worker by `wrangler deploy` — they will not appear in
+  // the dashboard until the first successful deploy.
+  //
+  // NEXT_PUBLIC_SITE_URL is the canonical origin used where no inbound
+  // request exists (crons, Twilio signature rebuild, invite links). The
+  // step-6 route/custom domain MUST match it exactly or invite links and
+  // webhook signature validation break.
+  "vars": {
+    "NEXT_PUBLIC_SUPABASE_URL": "https://ysypezkjhdqjiozigqig.supabase.co",
+    "NEXT_PUBLIC_SUPABASE_ANON_KEY": "eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6InlzeXBlemtqaGRxamlvemlncWlnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3ODY1MzY3MDcsImV4cCI6MjEwMjExMjcwN30.zGdC0L9F1VJgH7Gp9cAJFPo28fUaMsS7k2z7Bv7JC9Q",
+    "NEXT_PUBLIC_SITE_URL": "https://auxelon.in",
+    "KV_REST_API_URL": "https://nice-duckling-166253.upstash.io"
+  }
 }
