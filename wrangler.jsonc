@@ -69,5 +69,7 @@
   // │       wrangler hyperdrive list
   // │     The id here must appear in that output for THIS account.
   // └─ Full context + every other env var: docs/production-infra/runbooks/env-and-secrets.md
-  "hyperdrive": [{ "binding": "HYPERDRIVE", "id": "<set-in-task-11>" }]
+  "hyperdrive": [
+    { "binding": "HYPERDRIVE", "id": "0b7bb3a1f42f4185aa65128c62b31acd" }
+  ]
 }
