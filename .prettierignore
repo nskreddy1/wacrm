@@ -6,6 +6,14 @@ coverage
 next-env.d.ts
 package-lock.json
 pnpm-lock.yaml
+.open-next
 # Generated / vendored
 supabase/migrations
 public/opus
+
+# Agent-tooling payloads, not application source. These are authored by the
+# v0 / Claude skill system in their own formatting and would otherwise fail
+# `pnpm format:check` (and therefore block CI -> production promotion) on
+# every skill update. See docs/architecture/ for what CI actually gates.
+v0_memories
+user_read_only_context

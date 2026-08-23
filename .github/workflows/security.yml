@@ -55,7 +55,12 @@ jobs:
       # OSV covers ecosystems and advisories pnpm audit misses, straight
       # from the lockfile — no install needed for this step.
       - name: OSV scanner (lockfile)
-        uses: google/osv-scanner-action/osv-scanner-action@v2
+        # google/osv-scanner-action publishes NO floating `v2` tag — only
+        # exact `v2.x.y` tags exist. `@v2` therefore fails at action
+        # resolution ("unable to find version `v2`") before the step runs,
+        # which is what red-X'd this workflow. Bump this pin deliberately;
+        # never loosen it back to `@v2`.
+        uses: google/osv-scanner-action/osv-scanner-action@v2.5.1
         with:
           scan-args: |-
             --lockfile=pnpm-lock.yaml
