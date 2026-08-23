@@ -15,6 +15,11 @@ overrides:
   brace-expansion@5: ^5.0.8
   '@hono/node-server': ^2.0.5
 
+patchedDependencies:
+  pg-cloudflare@1.4.0:
+    hash: 43ab90baa4db5d3693bb7a3621de75cb61ed76ee7df1c22ddaea1eb74cefc9d9
+    path: patches/pg-cloudflare@1.4.0.patch
+
 importers:
 
   .:
@@ -123,7 +128,7 @@ importers:
         version: 8.22.0
       pg-cloudflare:
         specifier: ^1.4.0
-        version: 1.4.0
+        version: 1.4.0(patch_hash=43ab90baa4db5d3693bb7a3621de75cb61ed76ee7df1c22ddaea1eb74cefc9d9)
       pino:
         specifier: ^10.3.1
         version: 10.3.1
@@ -11806,7 +11811,7 @@ snapshots:
 
   pathe@2.0.3: {}
 
-  pg-cloudflare@1.4.0: {}
+  pg-cloudflare@1.4.0(patch_hash=43ab90baa4db5d3693bb7a3621de75cb61ed76ee7df1c22ddaea1eb74cefc9d9): {}
 
   pg-connection-string@2.14.0: {}
 
@@ -11834,7 +11839,7 @@ snapshots:
       pg-types: 2.2.0
       pgpass: 1.0.5
     optionalDependencies:
-      pg-cloudflare: 1.4.0
+      pg-cloudflare: 1.4.0(patch_hash=43ab90baa4db5d3693bb7a3621de75cb61ed76ee7df1c22ddaea1eb74cefc9d9)
 
   pgpass@1.0.5:
     dependencies:
