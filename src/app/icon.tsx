@@ -5,7 +5,13 @@ import { ImageResponse } from 'next/og';
 // Next.js renders this at build time and auto-injects
 // <link rel="icon"> into <head>.
 
-export const runtime = 'edge';
+// NOTE: `export const runtime = 'edge'` was removed here deliberately.
+// @opennextjs/cloudflare does not support Next's edge runtime (see the
+// OpenNext Cloudflare "Get Started" step: remove every `runtime = "edge"`
+// before deploying). On Workers the default Node runtime is the correct
+// target — `nodejs_compat` supplies what `next/og` needs, and the Worker
+// itself already runs at the edge, so the directive bought nothing and
+// broke the Cloudflare build.
 export const size = { width: 32, height: 32 };
 export const contentType = 'image/png';
 
